@@ -1,1 +1,1 @@
-import Tree from "./tree.js";
+import buildTree from "./buildTree.js";
