@@ -1,1 +1,1 @@
-import BalancedBST from "./balancedBST.js";
+import Tree from "./tree.js";
