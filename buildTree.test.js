@@ -1,9 +1,17 @@
 import buildTree from "./buildTree.js";
+import Tree from "./tree.js";
 
 test("check if buildTree returns a balanced array", () => {
-  const root = buildTree([1, 3, 5, 7, 9, 11, 13]);
+  let arr = [1, 3, 5, 7, 9, 11, 13];
+  const tree = new Tree(arr);
 
-  expect(root.data).toBe(7);
-  expect(root.left.data).toBe(3);
-  expect(root.right.data).toBe(11);
+  expect(tree.root.data).toBe(7);
+  expect(tree.root.left.data).toBe(3);
+  expect(tree.root.right.data).toBe(11);
+});
+
+test("check if depth() method returns the correct value", () => {
+  let arr = [1, 3, 5, 7, 9, 11, 13];
+  const tree = new Tree(arr);
+  expect(tree.height()).toBe(3);
 });
