@@ -1,7 +1,9 @@
 import Node from "./node.js";
+import arrayFix from "./arrayFix.js";
 
 class Tree {
-  constructor(array) {
+  constructor(arr) {
+    let array = arrayFix(arr);
     this.root = this.buildTree(array, 0, array.length - 1);
   }
 
