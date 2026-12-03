@@ -143,3 +143,27 @@ test("insert continues to correctly place items to create a tree from an origina
   tree.insert(2);
   expect(tree.printArray()).toEqual([5, 1, null, 3, 2, null, null, null, null]);
 });
+
+test("check if isLeaf returns undefined if tree is empty", () => {
+  let arr = [];
+  const tree = new Tree(arr);
+  expect(tree.isLeaf(3)).toBe(undefined);
+});
+
+test("check leaf returns undefined if value does not exist in the Tree", () => {
+  let arr = [1, 3, 5, 7, 9, 11, 13, 15];
+  const tree = new Tree(arr);
+
+  expect(tree.isLeaf(2)).toBe(undefined);
+});
+
+test("check leaf returns true for leaf nodes and false for branch nodes", () => {
+  let arr = [1, 3, 5, 7, 9, 11, 13, 15];
+  const tree = new Tree(arr);
+
+  expect(tree.isLeaf(11)).toBe(false);
+  expect(tree.isLeaf(13)).toBe(false);
+  expect(tree.isLeaf(15)).toBe(true);
+  expect(tree.isLeaf(3)).toBe(false);
+  expect(tree.isLeaf(1)).toBe(true);
+});
