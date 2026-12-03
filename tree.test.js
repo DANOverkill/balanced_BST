@@ -41,3 +41,105 @@ test("check if includes method returns true for existing values, otherwise retur
   expect(tree.includes(2)).toBe(false);
   expect(tree.includes(0)).toBe(false);
 });
+
+test("printArray returns the values of the Tree obj in stored order", () => {
+  let arr = [1, 3, 5, 7, 9, 11, 13, 15];
+  const tree = new Tree(arr);
+  expect(tree.printArray()).toEqual([
+    7,
+    3,
+    1,
+    null,
+    null,
+    5,
+    null,
+    null,
+    11,
+    9,
+    null,
+    null,
+    13,
+    null,
+    15,
+    null,
+    null,
+  ]);
+});
+
+test("printArray returns the values of the Tree obj in stored order", () => {
+  let arr = [10, 16, 45, 7, 8];
+  const tree = new Tree(arr);
+  expect(tree.printArray()).toEqual([
+    10,
+    7,
+    null,
+    8,
+    null,
+    null,
+    16,
+    null,
+    45,
+    null,
+    null,
+  ]);
+});
+
+test("insert correctly places a new value on the balanced BST", () => {
+  let arr = [10, 16, 45, 7, 8];
+  const tree = new Tree(arr);
+  tree.insert(47);
+  expect(tree.printArray()).toEqual([
+    10,
+    7,
+    null,
+    8,
+    null,
+    null,
+    16,
+    null,
+    45,
+    null,
+    47,
+    null,
+    null,
+  ]);
+});
+
+test("insert correctly places a new value on the balanced BST", () => {
+  let arr = [1, 3, 5];
+  const tree = new Tree(arr);
+  tree.insert(2);
+  expect(tree.printArray()).toEqual([3, 1, null, 2, null, null, 5, null, null]);
+});
+
+test("insert correctly places a new value on the balanced BST", () => {
+  let arr = [1, 3, 5];
+  const tree = new Tree(arr);
+  tree.insert(4);
+  expect(tree.printArray()).toEqual([3, 1, null, null, 5, 4, null, null, null]);
+});
+
+test("insert correctly places a new value on the balanced BST", () => {
+  let arr = [1, 3, 5];
+  const tree = new Tree(arr);
+  tree.insert(5);
+  expect(tree.printArray()).toEqual([3, 1, null, null, 5, null, null]);
+});
+
+test("insert correctly places a new value as the first item if the Tree is empty", () => {
+  let arr = [];
+  const tree = new Tree(arr);
+  tree.insert(5);
+  expect(tree.printArray()).toEqual([5, null, null]);
+});
+
+test("insert continues to correctly place items to create a tree from an originally empty tree", () => {
+  let arr = [];
+  const tree = new Tree(arr);
+  tree.insert(5);
+  expect(tree.printArray()).toEqual([5, null, null]);
+  tree.insert(1);
+  tree.insert(3);
+  tree.insert(2);
+  expect(tree.printArray()).toEqual([5, 1, null, 3, 2, null, null, null, null]);
+});
