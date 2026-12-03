@@ -3,8 +3,11 @@ import arrayFix from "./arrayFix.js";
 
 class Tree {
   constructor(arr) {
-    let array = arrayFix(arr);
-    this.root = this.#buildTree(array, 0, array.length - 1);
+    if (arr.length === 0) this.root = null;
+    else {
+      let array = arrayFix(arr);
+      this.root = this.#buildTree(array, 0, array.length - 1);
+    }
   }
 
   #buildTree(arr, start, end) {
@@ -30,6 +33,31 @@ class Tree {
     } else {
       return false;
     }
+  }
+
+  insert(value, node = this.root) {
+    if (this.includes(value)) return;
+    else if (node === null) return (this.root = new Node(value));
+    else {
+      if (node.left === null && node.data > value)
+        return (node.left = new Node(value));
+      if (node.right === null && node.data < value)
+        return (node.right = new Node(value));
+      else if (node.data > value) this.insert(value, node.left);
+      else if (node.data < value) this.insert(value, node.right);
+    }
+  }
+
+  printArray(node = this.root, result = []) {
+    if (node === null) {
+      result.push(null);
+      return;
+    } else {
+      result.push(node.data);
+      this.printArray(node.left, result);
+      this.printArray(node.right, result);
+    }
+    return result;
   }
 
   height() {
