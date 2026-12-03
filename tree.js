@@ -28,7 +28,7 @@ class Tree {
       let leftHeight = checkHeight(node.left) + 1;
       let rightHeight = checkHeight(node.right) + 1;
 
-      return rightHeight >= leftHeight ? rightHeight : leftHeight;
+      return Math.max(leftHeight, rightHeight);
     };
 
     //return the final counter.
