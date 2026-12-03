@@ -60,6 +60,27 @@ class Tree {
     return result;
   }
 
+  deleteItem(value) {
+    if (!this.includes(value)) return;
+    else {
+    }
+  }
+
+  isLeaf(value, node = this.root) {
+    if (node === null) return;
+    else if (node.data === value) {
+      if (node.left === null && node.right === null) return true;
+      else return false;
+    } else {
+      let leftResult = this.isLeaf(value, node.left);
+      if (leftResult !== undefined) return leftResult;
+      else {
+        let rightResult = this.isLeaf(value, node.right);
+        return rightResult;
+      }
+    }
+  }
+
   height() {
     if (this.root === null) return -1;
 
