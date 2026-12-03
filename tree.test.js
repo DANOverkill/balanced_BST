@@ -30,3 +30,14 @@ test("check if depth() method returns the correct value", () => {
   const tree = new Tree(arr);
   expect(tree.height()).toBe(3);
 });
+
+test("check if includes method returns true for existing values, otherwise returns false ", () => {
+  let arr = [1, 3, 5, 7, 9, 11, 13, 15];
+  const tree = new Tree(arr);
+  expect(tree.includes(7)).toBe(true);
+  expect(tree.includes(3)).toBe(true);
+  expect(tree.includes(15)).toBe(true);
+  expect(tree.includes(25)).toBe(false);
+  expect(tree.includes(2)).toBe(false);
+  expect(tree.includes(0)).toBe(false);
+});

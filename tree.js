@@ -19,12 +19,25 @@ class Tree {
     return root;
   }
 
+  includes(value, node = this.root) {
+    if (node === null) return false;
+    if (node.data === value) return true;
+    else if (
+      this.includes(value, node.left) === true ||
+      this.includes(value, node.right) === true
+    ) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
   height() {
     if (this.root === null) return -1;
 
     const checkHeight = (node) => {
       if (node === null) return -1;
-      console.log(node);
+
       let leftHeight = checkHeight(node.left) + 1;
       let rightHeight = checkHeight(node.right) + 1;
 
