@@ -31,7 +31,7 @@ class Tree {
 
     //return the final counter.
 
-    return checkHeight(this.root) + 1;
+    return checkHeight(this.root);
   }
 }
 

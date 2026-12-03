@@ -1,4 +1,3 @@
-import buildTree from "./buildTree.js";
 import Tree from "./tree.js";
 
 test("check if buildTree returns a balanced array", () => {
