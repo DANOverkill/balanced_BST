@@ -16,18 +16,37 @@ class Tree {
 
     return root;
   }
-  depth() {
-    let counterLeft = 0;
-    let counterRight = 0;
-    const checkDepth = (node) => {
-      if (node.data === null) return;
-      else if (checkDepth(node.left) === null) return counterLeft++;
-      else if (checkDepth(node.right) === null) return counterRight++;
+
+  height() {
+    if (this.root === null) return -1;
+
+    const checkHeight = (node) => {
+      if (node === null) return -1;
+      console.log(node);
+      let leftHeight = checkHeight(node.left) + 1;
+      let rightHeight = checkHeight(node.right) + 1;
+
+      return rightHeight >= leftHeight ? rightHeight : leftHeight;
     };
-    checkDepth(this.root);
+
     //return the final counter.
-    let counter = counterRight > counterLeft ? counterRight : counterLeft;
-    return counter;
+
+    return checkHeight(this.root) + 1;
+  }
+
+  height() {
+    if (this.root === null) return -1;
+
+    const checkHeight = (node) => {
+      if (node === null) return -1;
+      console.log(node);
+      let leftHeight = checkHeight(node.left) + 1;
+      let rightHeight = checkHeight(node.right) + 1;
+
+      return rightHeight >= leftHeight ? rightHeight : leftHeight;
+    };
+
+    return checkHeight(this.root);
   }
 
   printTree(treeObj) {

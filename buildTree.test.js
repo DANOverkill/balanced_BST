@@ -13,5 +13,11 @@ test("check if buildTree returns a balanced array", () => {
 test("check if depth() method returns the correct value", () => {
   let arr = [1, 3, 5, 7, 9, 11, 13];
   const tree = new Tree(arr);
+  expect(tree.height()).toBe(2);
+});
+
+test("check if depth() method returns the correct value", () => {
+  let arr = [1, 3, 5, 7, 9, 11, 13, 15];
+  const tree = new Tree(arr);
   expect(tree.height()).toBe(3);
 });
