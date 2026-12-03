@@ -48,12 +48,6 @@ class Tree {
 
     return checkHeight(this.root);
   }
-
-  printTree(treeObj) {
-    let treeDepth = treeObj.depth();
-    if (treeObj.data === null) return;
-    let visual = `()`;
-  }
 }
 
 export default Tree;
