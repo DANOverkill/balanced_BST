@@ -33,21 +33,6 @@ class Tree {
 
     return checkHeight(this.root) + 1;
   }
-
-  height() {
-    if (this.root === null) return -1;
-
-    const checkHeight = (node) => {
-      if (node === null) return -1;
-      console.log(node);
-      let leftHeight = checkHeight(node.left) + 1;
-      let rightHeight = checkHeight(node.right) + 1;
-
-      return rightHeight >= leftHeight ? rightHeight : leftHeight;
-    };
-
-    return checkHeight(this.root);
-  }
 }
 
 export default Tree;
