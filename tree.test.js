@@ -167,3 +167,38 @@ test("check leaf returns true for leaf nodes and false for branch nodes", () => 
   expect(tree.isLeaf(3)).toBe(false);
   expect(tree.isLeaf(1)).toBe(true);
 });
+
+test("check if findNode returns the node object of a specific item", () => {
+  let arr = [1, 3, 5, 7, 9, 11, 13, 15];
+  const tree = new Tree(arr);
+
+  const result = tree.findNode(3);
+
+  expect(result.data).toBe(3);
+  expect(result.left.data).toBe(1);
+  expect(result.right.data).toBe(5);
+
+  const result2 = tree.findNode(7);
+
+  expect(result2.data).toBe(7);
+  expect(result2.left.data).toBe(3);
+  expect(result2.right.data).toBe(11);
+
+  const result3 = tree.findNode(15);
+
+  expect(result3.data).toBe(15);
+  expect(result3.left).toBe(null);
+  expect(result3.right).toBe(null);
+});
+
+test("check if findNode returns undefined if searching for a node that does not exist in an tree is empty", () => {
+  let arr = [];
+  const emptyTree = new Tree(arr);
+  expect(emptyTree.findNode(3)).toBe(undefined);
+});
+
+test("check if findNode returns undefined if searching for a node that does not exist in the current tree", () => {
+  let arr1 = [1, 3, 5, 7, 9, 11, 13, 15];
+  const tree = new Tree(arr1);
+  expect(tree.findNode(22)).toBe(undefined);
+});
