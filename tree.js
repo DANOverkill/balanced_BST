@@ -63,6 +63,24 @@ class Tree {
   deleteItem(value) {
     if (!this.includes(value)) return;
     else {
+      if (this.isLeaf(value)) {
+        let node = findNode(value);
+      }
+    }
+  }
+
+  findNode(value, node = this.root) {
+    if (node === null) return;
+    else {
+      if (node.data === value) return node;
+      else {
+        let leftNode = this.findNode(value, node.left);
+        if (leftNode) return leftNode;
+        else {
+          let rightNode = this.findNode(value, node.right);
+          if (rightNode) return rightNode;
+        }
+      }
     }
   }
 
