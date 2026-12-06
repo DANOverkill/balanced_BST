@@ -242,7 +242,7 @@ test("check if findParent returns the parent node of the node with a specific va
   expect(result4.right.data).toBe(13);
 });
 
-test("deleteItem deletes the correct value and mantain the structrue of the balanced BST", () => {
+test("deleteItem deletes the correct value if value is part of a leaf node and mantain the structrue of the balanced BST", () => {
   let arr = [1, 3, 5, 7, 9, 11, 13, 15];
   const tree = new Tree(arr);
 
