@@ -202,3 +202,42 @@ test("check if findNode returns undefined if searching for a node that does not 
   const tree = new Tree(arr1);
   expect(tree.findNode(22)).toBe(undefined);
 });
+
+test("check if findParent returns undefined if searching for a node that does not exist in an tree is empty", () => {
+  let arr = [];
+  const emptyTree = new Tree(arr);
+  expect(emptyTree.findParent(3)).toBe(undefined);
+});
+
+test("check if findParent returns undefined if searching for a node that does not exist in the current tree", () => {
+  let arr1 = [1, 3, 5, 7, 9, 11, 13, 15];
+  const tree = new Tree(arr1);
+  expect(tree.findParent(22)).toBe(undefined);
+});
+
+test("check if findParent returns the parent node of the node with a specific value", () => {
+  let arr = [1, 3, 5, 7, 9, 11, 13, 15];
+  const tree = new Tree(arr);
+
+  const result = tree.findParent(3);
+
+  expect(result.data).toBe(7);
+  expect(result.left.data).toBe(3);
+  expect(result.right.data).toBe(11);
+
+  const result2 = tree.findParent(7);
+
+  expect(result2).toBe(undefined);
+
+  const result3 = tree.findParent(15);
+
+  expect(result3.data).toBe(13);
+  expect(result3.left).toBe(null);
+  expect(result3.right.data).toBe(15);
+
+  const result4 = tree.findParent(9);
+
+  expect(result4.data).toBe(11);
+  expect(result4.left.data).toBe(9);
+  expect(result4.right.data).toBe(13);
+});
