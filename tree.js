@@ -78,16 +78,10 @@ class Tree {
     else {
       if (node.data > value) {
         let parent = this.findParent(value, node.left);
-        if (parent) {
-          console.log(parent);
-          return parent;
-        }
+        if (parent) return parent;
       } else if (node.data < value) {
         let parent = this.findParent(value, node.right);
-        if (parent) {
-          console.log(parent);
-          return parent;
-        }
+        if (parent) return parent;
       }
     }
   }
