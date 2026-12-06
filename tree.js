@@ -64,6 +64,10 @@ class Tree {
     if (!this.includes(value)) return;
     else {
       if (this.isLeaf(value)) {
+        let parent = this.findParent(value);
+        if (parent.left && parent.left.data === value) parent.left = null;
+        else parent.right = null;
+      } else {
       }
     }
   }
