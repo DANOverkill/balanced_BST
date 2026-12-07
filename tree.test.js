@@ -345,7 +345,7 @@ test("rebalance method correctly accounts for negative numbers and nulls in prin
   ]);
 });
 
-test("delete item correctly keeps the balanced BST structur when item being deletes has only one child.", () => {
+test("deleteItem correctly keeps the balanced BST structur when item being deleted is to the right of its parent and has only one child.", () => {
   let arr = [1, 3, 5, 7, 9, 11, 13, 15];
   const tree = new Tree(arr);
   tree.deleteItem(13);
@@ -368,13 +368,35 @@ test("delete item correctly keeps the balanced BST structur when item being dele
   ]);
 });
 
-test("delete item correctly keeps the balanced BST structur when item being deletes has only one child.", () => {
+test("deleteItem correctly keeps the balanced BST structur when item being deletes is to the left of its parent abd has only one child.", () => {
+  let arr = [1, 3, 5, 7, 9, 11, 13];
+  const tree = new Tree(arr);
+  tree.insert(2);
+  tree.deleteItem(1);
+  expect(tree.printArray()).toEqual([
+    7,
+    3,
+    2,
+    null,
+    null,
+    5,
+    null,
+    null,
+    11,
+    9,
+    null,
+    null,
+    13,
+    null,
+    null,
+  ]);
+});
+
+test("deleteItem correctly keeps the balanced BST structur when item being deleted is to the right of its parent and has only one child.", () => {
   let arr = [1, 3, 5, 7, 9, 11, 13, 15];
   const tree = new Tree(arr);
   tree.insert(4);
-  console.log(tree.printArray());
   tree.deleteItem(5);
-  console.log(tree.printArray());
   expect(tree.printArray()).toEqual([
     7,
     3,
@@ -391,6 +413,27 @@ test("delete item correctly keeps the balanced BST structur when item being dele
     13,
     null,
     15,
+    null,
+    null,
+  ]);
+});
+
+test.skip("deleteItem correctly manages deletion of nodes with 2 children", () => {
+  let arr = [20, 30, 40, 50, 60, 70, 80];
+  const tree = new Tree(arr);
+  tree.deleteItem(50);
+  expect(tree.printArray()).toEqual([
+    60,
+    30,
+    20,
+    null,
+    null,
+    40,
+    null,
+    null,
+    70,
+    null,
+    80,
     null,
     null,
   ]);
