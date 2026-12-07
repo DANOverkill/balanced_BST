@@ -22,6 +22,15 @@ class Tree {
     return root;
   }
 
+  rebalance() {
+    let currentTreeArr = arrayFix(this.printArray());
+    let newArr = currentTreeArr.filter((item) => item != null);
+    if (newArr.length === 0) this.root = null;
+    else {
+      this.root = this.#buildTree(newArr, 0, newArr.length - 1);
+    }
+  }
+
   includes(value, node = this.root) {
     if (node === null) return false;
     if (node.data === value) return true;

@@ -282,3 +282,65 @@ test("deleteItem deletes the correct value if value is part of a leaf node and m
     null,
   ]);
 });
+
+test("rebalance method correctly accounts for negative numbers and nulls in printArray's output", () => {
+  let arr = [1, 3, 5, 7, 9, 11, 13, 15];
+  const tree = new Tree(arr);
+  tree.insert(10);
+  tree.insert(-7);
+  tree.insert(-1);
+
+  expect(tree.printArray()).toEqual([
+    7,
+    3,
+    1,
+    -7,
+    null,
+    -1,
+    null,
+    null,
+    null,
+    5,
+    null,
+    null,
+    11,
+    9,
+    null,
+    10,
+    null,
+    null,
+    13,
+    null,
+    15,
+    null,
+    null,
+  ]);
+
+  tree.rebalance();
+
+  expect(tree.printArray()).toEqual([
+    7,
+    1,
+    -7,
+    null,
+    -1,
+    null,
+    null,
+    3,
+    null,
+    5,
+    null,
+    null,
+    11,
+    9,
+    null,
+    10,
+    null,
+    null,
+    13,
+    null,
+    15,
+    null,
+    null,
+  ]);
+});
