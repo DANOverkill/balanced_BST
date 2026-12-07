@@ -73,11 +73,48 @@ class Tree {
     if (!this.includes(value)) return;
     else {
       if (this.isLeaf(value)) {
-        let parent = this.findParent(value);
-        if (parent.left && parent.left.data === value) parent.left = null;
-        else parent.right = null;
+        return this.deleteLeaf(value);
       } else {
+        let node = this.findNode(value);
+        if ((node.left && !node.right) || (!node.left && node.right)) {
+          return this.deleteParentOfSingleChild(value, node);
+        } else if (node.left && node.right) {
+          let node = this.findNode(value);
+          let parent = this.findParent(value);
+          if (node.data > parent.data) {
+            let successor = this.findSuccessor(value);
+            this.findNode(value).data = successor.data;
+          } else {
+            let findPredeccessor = this.findPredeccessor(value);
+            this.findNode(value).data = findPredeccessor.data;
+          }
+        }
       }
+    }
+  }
+
+  deleteLeaf(value) {
+    let parent = this.findParent(value);
+    if (parent.left && parent.left.data === value) parent.left = null;
+    else parent.right = null;
+  }
+  deleteParentOfSingleChild(value, node) {
+    let parent = this.findParent(value);
+    if (parent.data < value) {
+      if (node.right && !node.left) this.findParent(value).right = node.right;
+      else this.findParent(value).right = node.left;
+    }
+  }
+  findSuccessor(value) {
+    if (this.findNode(value).left === null) return this.findNode(value);
+    else {
+      this.findSuccessor(this.findNode(value).left);
+    }
+  }
+  findPredeccessor(value) {
+    if (this.findNode(value).right === null) return this.findNode(value);
+    else {
+      this.findPredeccessor(this.findNode(value).right);
     }
   }
 

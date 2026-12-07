@@ -344,3 +344,54 @@ test("rebalance method correctly accounts for negative numbers and nulls in prin
     null,
   ]);
 });
+
+test("delete item correctly keeps the balanced BST structur when item being deletes has only one child.", () => {
+  let arr = [1, 3, 5, 7, 9, 11, 13, 15];
+  const tree = new Tree(arr);
+  tree.deleteItem(13);
+  expect(tree.printArray()).toEqual([
+    7,
+    3,
+    1,
+    null,
+    null,
+    5,
+    null,
+    null,
+    11,
+    9,
+    null,
+    null,
+    15,
+    null,
+    null,
+  ]);
+});
+
+test("delete item correctly keeps the balanced BST structur when item being deletes has only one child.", () => {
+  let arr = [1, 3, 5, 7, 9, 11, 13, 15];
+  const tree = new Tree(arr);
+  tree.insert(4);
+  console.log(tree.printArray());
+  tree.deleteItem(5);
+  console.log(tree.printArray());
+  expect(tree.printArray()).toEqual([
+    7,
+    3,
+    1,
+    null,
+    null,
+    4,
+    null,
+    null,
+    11,
+    9,
+    null,
+    null,
+    13,
+    null,
+    15,
+    null,
+    null,
+  ]);
+});
