@@ -80,24 +80,17 @@ class Tree {
           return this.deleteNodeWithSingleChild(value, node);
         } else if (node.left && node.right) {
           let node = this.findNode(value);
+          let oldNodeData = node.data;
           let parent = this.findParent(value);
-          if (parent === null) {
-            let successor = node.righ.left;
+          if (parent === undefined) {
+            let successor = this.findSuccessor(node.right);
             console.log(successor);
-            this.findNode(value).data = successor.data;
-            this.deleteItem(findNode(node.right.data).left);
+            node.data = successor.data;
+            successor.data = oldNodeData;
+            console.log(node);
+            console.log(successor);
           } else {
-            // if (node.data > parent.data) {
-            //   let successor = this.findSuccessor(value);
-            //   this.findNode(value).data = successor.data;
-            //   if (successor.left && successor.right)
-            //     return this.deleteItem(successor.data);
-            // } else {
-            //   let predeccessor = this.findPredeccessor(value);
-            //   this.findNode(value).data = predeccessor.data;
-            //   if (predeccessor.left && predeccessor.right)
-            //     return this.deleteItem(predeccessor.data);
-            // }
+            // something when the node is not the root
           }
         }
       }
@@ -110,27 +103,35 @@ class Tree {
     else parent.right = null;
   }
   deleteNodeWithSingleChild(value, node) {
+    //node.data is the value being passed in deleteItem
+    //to find the node we want to delete
     let parent = this.findParent(value);
-    if (parent.data < value) {
-      if (node.right && !node.left) this.findParent(value).right = node.right;
-      else this.findParent(value).right = node.left;
+    if (parent === undefined) {
+      if (node.right && !node.left) this.root = node.right;
+      else this.root = node.left;
     } else {
-      if (node.right && !node.left) this.findParent(value).left = node.right;
-      else this.findParent(value).left = node.left;
+      if (parent.data < value) {
+        if (node.right && !node.left) parent.right = node.right;
+        else parent.right = node.left;
+      } else {
+        if (node.right && !node.left) parent.left = node.right;
+        else parent.left = node.left;
+      }
     }
   }
-  findSuccessor(value) {
-    if (this.findNode(value).left === null) return this.findNode(value);
+
+  findSuccessor(node) {
+    if (this.findNode(node.data).left == null) return this.findNode(node.data);
     else {
-      this.findSuccessor(this.findNode(value).left);
+      return this.findSuccessor(this.findNode(node.data).left);
     }
   }
-  findPredeccessor(value) {
-    if (this.findNode(value).right === null) return this.findNode(value);
-    else {
-      this.findPredeccessor(this.findNode(value).right);
-    }
-  }
+  //   findPredeccessor(value) {
+  //     if (this.findNode(value).right === null) return this.findNode(value);
+  //     else {
+  //       this.findPredeccessor(this.findNode(value).right);
+  //     }
+  //   }
 
   findParent(value, node = this.root) {
     if (node === null) return;
