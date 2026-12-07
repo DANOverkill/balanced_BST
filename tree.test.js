@@ -418,7 +418,23 @@ test("deleteItem correctly keeps the balanced BST structur when item being delet
   ]);
 });
 
-test.skip("deleteItem correctly manages deletion of nodes with 2 children", () => {
+test("deleteItem correctly handles a root with only a right child", () => {
+  let arr = [1, 3];
+  const tree = new Tree(arr);
+  tree.deleteItem(1);
+  expect(tree.printArray()).toEqual([3, null, null]);
+});
+test("deleteItem correctly handles a root with only a left child", () => {
+  let arr = [1, 3];
+  const tree = new Tree(arr);
+
+  tree.deleteItem(3);
+  tree.insert(-1);
+  tree.deleteItem(1);
+  expect(tree.printArray()).toEqual([-1, null, null]);
+});
+
+test("deleteItem correctly manages deletion of nodes with 2 children", () => {
   let arr = [20, 30, 40, 50, 60, 70, 80];
   const tree = new Tree(arr);
   tree.deleteItem(50);
