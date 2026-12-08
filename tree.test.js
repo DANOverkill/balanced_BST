@@ -539,7 +539,7 @@ test("deleteItem returns null when tree has a single item and we delete it", () 
 
 test("levelOrderForEach returns an array with all the values of the tree", () => {
   const callback = () => {
-    return valuesArr;
+    return "hellowWord";
   };
   let arr = [1, 3, 5, 7, 9, 11, 13, 15];
   const tree = new Tree(arr);
