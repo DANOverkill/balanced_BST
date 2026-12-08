@@ -22,7 +22,7 @@ class Tree {
 
     return root;
   }
-  //main methods
+  // ====================== main methods =======================\\
   rebalance() {
     let currentTreeArr = arrayFix(this.printArray());
     let newArr = currentTreeArr.filter((item) => item != null);
@@ -102,22 +102,6 @@ class Tree {
     }
   }
 
-  //   deleteItem(x, root = this.root) {
-  //     if (root === null) return root;
-
-  //     if (root.data > x) root.left = this.deleteItem(x, root.left);
-  //     else if (root.data < x) root.right = this.deleteItem(x, root.right);
-  //     else {
-  //       if (root.left === null) return root.right;
-  //       if (root.right === null) return root.left;
-
-  //       const successor = this.findSuccessor(x);
-  //       root.data = successor.data;
-  //       root.right = this.deleteItem(successor.data, root.right);
-  //     }
-  //     return root;
-  //   }
-
   height() {
     if (this.root === null) return -1;
 
@@ -133,7 +117,7 @@ class Tree {
     return checkHeight(this.root);
   }
 
-  //helper methods
+  // ====================== Helper Methods =======================\\
   deleteLeaf(value) {
     let parent = this.findParent(value);
     if (!this.root.left && !this.root.right && this.root.data === value)
@@ -165,12 +149,6 @@ class Tree {
       return this.findSuccessor(this.findNode(node.data).left);
     }
   }
-  //   findPredeccessor(value) {
-  //     if (this.findNode(value).right === null) return this.findNode(value);
-  //     else {
-  //       this.findPredeccessor(this.findNode(value).right);
-  //     }
-  //   }
 
   findParent(value, node = this.root) {
     if (node === null) return;

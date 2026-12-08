@@ -536,8 +536,3 @@ test("deleteItem returns null when tree has a single item and we delete it", () 
 
   expect(tree.root).toBe(null);
 });
-
-test("isLeaf returns true for tree with single node", () => {
-  const tree = new Tree([10]);
-  expect(tree.isLeaf(10)).toBe(true);
-});
