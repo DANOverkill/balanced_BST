@@ -1,5 +1,6 @@
 import Node from "./node.js";
 import arrayFix from "./arrayFix.js";
+import { QueueList } from "./queueList.js";
 
 class Tree {
   constructor(arr) {
