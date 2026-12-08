@@ -29,15 +29,49 @@ test("QueueList creates list with null root node when calling with no obj being 
 test("QueueList inQueues a new obj at the tail of the list", () => {
   let tree = new Tree([1, 2, 3, 4, 5]);
   let queueList = new QueueList(tree.findNode(3));
-  console.log(queueList.print());
 
   queueList.inQueue(tree.findNode(1));
   queueList.inQueue(tree.findNode(4));
   queueList.inQueue(tree.findNode(2));
   queueList.inQueue(tree.findNode(5));
-  console.log(queueList.print());
 
   expect(queueList.print()).toBe(
     "(3) --> (1) --> (4) --> (2) --> (5) --> null",
   );
+});
+
+test("QueueList deQueues correctly removes the root and replaces with the next item in the queue", () => {
+  let tree = new Tree([1, 2, 3, 4, 5]);
+  let queueList = new QueueList(tree.findNode(3));
+
+  queueList.inQueue(tree.findNode(1));
+  queueList.inQueue(tree.findNode(4));
+  queueList.inQueue(tree.findNode(2));
+  queueList.inQueue(tree.findNode(5));
+
+  expect(queueList.print()).toBe(
+    "(3) --> (1) --> (4) --> (2) --> (5) --> null",
+  );
+
+  queueList.deQueue();
+  expect(queueList.print()).toBe("(1) --> (4) --> (2) --> (5) --> null");
+
+  queueList.deQueue();
+  expect(queueList.print()).toBe("(4) --> (2) --> (5) --> null");
+});
+
+test("QueueList deQueues correctly removes the root if it's the only item in the queue and leaves root = null", () => {
+  let tree = new Tree([1, 2, 3, 4, 5]);
+  let queueList = new QueueList(tree.findNode(3));
+
+  queueList.deQueue();
+
+  expect(queueList.print()).toBe("");
+  expect(queueList.root).toBe(null);
+});
+
+test("QueueList deQueues returns undefined when root = null", () => {
+  let queueList = new QueueList();
+
+  expect(queueList.deQueue()).toBe(undefined);
 });
