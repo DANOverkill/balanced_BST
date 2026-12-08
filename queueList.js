@@ -50,6 +50,10 @@ class QueueList {
       }
     }
   }
+  getRootValue() {
+    if (this.root === null) return null;
+    else return this.root.node.data;
+  }
 
   print(root = this.root, print = "") {
     if (root === null) return "";

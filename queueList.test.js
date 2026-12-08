@@ -78,6 +78,14 @@ test("QueueList deQueues returns undefined when root = null", () => {
 
 test("QueueList creats a list with root = null if you pass it with null as an argument", () => {
   let queueList = new QueueList(null);
-  console.log(queueList);
   expect(queueList.root).toBe(null);
+});
+
+test("getRootValue returns a root node value or null if the list is empty", () => {
+  let tree = new Tree([1, 2, 3, 4, 5]);
+  let queueList = new QueueList(tree.findNode(3));
+
+  expect(queueList.getRootValue()).toBe(3);
+  queueList.deQueue();
+  expect(queueList.getRootValue()).toBe(null);
 });
