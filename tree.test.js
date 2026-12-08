@@ -529,3 +529,15 @@ test("deleteItem keeps balanced BST structur when deleting parrent of 2 children
     null,
   ]);
 });
+
+test("deleteItem returns null when tree has a single item and we delete it", () => {
+  const tree = new Tree([10]);
+  tree.deleteItem(10);
+
+  expect(tree.root).toBe(null);
+});
+
+test("isLeaf returns true for tree with single node", () => {
+  const tree = new Tree([10]);
+  expect(tree.isLeaf(10)).toBe(true);
+});

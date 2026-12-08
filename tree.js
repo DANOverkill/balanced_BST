@@ -136,6 +136,8 @@ class Tree {
   //helper methods
   deleteLeaf(value) {
     let parent = this.findParent(value);
+    if (!this.root.left && !this.root.right && this.root.data === value)
+      return (this.root = null);
     if (parent.left && parent.left.data === value) parent.left = null;
     else parent.right = null;
   }
