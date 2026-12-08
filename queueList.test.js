@@ -19,6 +19,13 @@ test("QueueList creates list with root node", () => {
   expect(queueList.getNode(3).next).toBe(null);
 });
 
+test("QueueList creates list with null root node when calling with no obj being passed", () => {
+  let queueList = new QueueList();
+
+  expect(queueList.tail()).toBe(undefined);
+  expect(queueList.print()).toBe("");
+});
+
 test("QueueList inQueues a new obj at the tail of the list", () => {
   let tree = new Tree([1, 2, 3, 4, 5]);
   let queueList = new QueueList(tree.findNode(3));

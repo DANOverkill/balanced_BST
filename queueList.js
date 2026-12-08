@@ -10,7 +10,7 @@ class ListNode {
 
 class QueueList {
   constructor(obj) {
-    if (obj === null) return (this.root = null);
+    if (obj === undefined) return (this.root = null);
     else this.root = new ListNode(obj);
   }
 
