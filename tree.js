@@ -80,16 +80,16 @@ class Tree {
           return this.deleteNodeWithSingleChild(value, node);
         } else if (node.left && node.right) {
           let node = this.findNode(value);
-          let oldNodeData = node.data;
           let parent = this.findParent(value);
           if (parent === undefined) {
+            //checks if the root is also the trees root
             let successor = this.findSuccessor(node.right);
-            console.log(successor);
+            let successorParent = this.findParent(successor.data);
             node.data = successor.data;
-            successor.data = oldNodeData;
-            console.log(node);
-            console.log(successor);
-          } else {
+            if (!successor.right) successorParent.left = null;
+            else if (node.right === successor) node.right = successor.right;
+            else if (successor.right) successorParent.left = successor.right;
+          } else if (parent) {
             // something when the node is not the root
           }
         }

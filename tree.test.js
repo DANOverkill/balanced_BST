@@ -434,7 +434,7 @@ test("deleteItem correctly handles a root with only a left child", () => {
   expect(tree.printArray()).toEqual([-1, null, null]);
 });
 
-test("deleteItem correctly manages deletion of nodes with 2 children", () => {
+test("deleteItem correctly manages deletion of root nodes with 2 children when successor is a leaf node", () => {
   let arr = [20, 30, 40, 50, 60, 70, 80];
   const tree = new Tree(arr);
   tree.deleteItem(50);
@@ -453,4 +453,34 @@ test("deleteItem correctly manages deletion of nodes with 2 children", () => {
     null,
     null,
   ]);
+});
+test("deleteItem correctly manages deletion of root nodes with 2 children when the successor has a single child to the right and is itself a left child of a node", () => {
+  let arr = [20, 30, 40, 50, 60, 70, 80];
+  const tree = new Tree(arr);
+  tree.insert(65);
+  tree.deleteItem(50);
+  expect(tree.printArray()).toEqual([
+    60,
+    30,
+    20,
+    null,
+    null,
+    40,
+    null,
+    null,
+    70,
+    65,
+    null,
+    null,
+    80,
+    null,
+    null,
+  ]);
+});
+
+test("deleteItem correctly manages deletion of root nodes with 2 children when the successor is a child to the right and is itself the child of the root", () => {
+  let arr = [30, 50, 60, 70];
+  const tree = new Tree(arr);
+  tree.deleteItem(50);
+  expect(tree.printArray()).toEqual([60, 30, null, null, 70, null, null]);
 });
