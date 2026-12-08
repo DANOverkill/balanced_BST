@@ -103,6 +103,28 @@ class Tree {
     }
   }
 
+  levelOrderForEach(callback, root = this.root) {
+    if (callback === undefined) {
+      throw new Error("Callback is required");
+    }
+    let valuesArr = [];
+    let lineup = new QueueList(root);
+    const append = (lineup) => {
+      if (lineup.root.node) valuesArr.push(lineup.root.node.data);
+      if (lineup.root.node.left) lineup.inQueue(lineup.root.node.left);
+      if (lineup.root.node.right) lineup.inQueue(lineup.root.node.right);
+      lineup.deQueue();
+    };
+
+    while (lineup.getRootValue()) {
+      append(lineup);
+    }
+
+    callback;
+    console.log(valuesArr);
+    return valuesArr;
+  }
+
   height() {
     if (this.root === null) return -1;
 

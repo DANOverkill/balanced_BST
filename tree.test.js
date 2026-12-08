@@ -536,3 +536,13 @@ test("deleteItem returns null when tree has a single item and we delete it", () 
 
   expect(tree.root).toBe(null);
 });
+
+test("levelOrderForEach returns an array with all the values of the tree", () => {
+  const callback = () => {
+    return valuesArr;
+  };
+  let arr = [1, 3, 5, 7, 9, 11, 13, 15];
+  const tree = new Tree(arr);
+
+  expect(tree.levelOrderForEach(callback)).toEqual([7, 3, 11, 1, 5, 9, 13, 15]);
+});
