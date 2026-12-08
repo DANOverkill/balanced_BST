@@ -90,7 +90,7 @@ class Tree {
             else if (node.right === successor) node.right = successor.right;
             else if (successor.right) successorParent.left = successor.right;
           } else if (parent) {
-            // something when the node is not the root
+            // operantions when the node is not the root
           }
         }
       }
