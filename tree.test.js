@@ -242,47 +242,6 @@ test("check if findParent returns the parent node of the node with a specific va
   expect(result4.right.data).toBe(13);
 });
 
-test("deleteItem deletes the correct value if value is part of a leaf node and mantain the structrue of the balanced BST", () => {
-  let arr = [1, 3, 5, 7, 9, 11, 13, 15];
-  const tree = new Tree(arr);
-
-  tree.deleteItem(1);
-  expect(tree.printArray()).toEqual([
-    7,
-    3,
-    null,
-    5,
-    null,
-    null,
-    11,
-    9,
-    null,
-    null,
-    13,
-    null,
-    15,
-    null,
-    null,
-  ]);
-
-  tree.deleteItem(15);
-  expect(tree.printArray()).toEqual([
-    7,
-    3,
-    null,
-    5,
-    null,
-    null,
-    11,
-    9,
-    null,
-    null,
-    13,
-    null,
-    null,
-  ]);
-});
-
 test("rebalance method correctly accounts for negative numbers and nulls in printArray's output", () => {
   let arr = [1, 3, 5, 7, 9, 11, 13, 15];
   const tree = new Tree(arr);
@@ -340,6 +299,47 @@ test("rebalance method correctly accounts for negative numbers and nulls in prin
     13,
     null,
     15,
+    null,
+    null,
+  ]);
+});
+
+test("deleteItem deletes the correct value if value is part of a leaf node and mantain the structrue of the balanced BST", () => {
+  let arr = [1, 3, 5, 7, 9, 11, 13, 15];
+  const tree = new Tree(arr);
+
+  tree.deleteItem(1);
+  expect(tree.printArray()).toEqual([
+    7,
+    3,
+    null,
+    5,
+    null,
+    null,
+    11,
+    9,
+    null,
+    null,
+    13,
+    null,
+    15,
+    null,
+    null,
+  ]);
+
+  tree.deleteItem(15);
+  expect(tree.printArray()).toEqual([
+    7,
+    3,
+    null,
+    5,
+    null,
+    null,
+    11,
+    9,
+    null,
+    null,
+    13,
     null,
     null,
   ]);
@@ -483,4 +483,49 @@ test("deleteItem correctly manages deletion of root nodes with 2 children when t
   const tree = new Tree(arr);
   tree.deleteItem(50);
   expect(tree.printArray()).toEqual([60, 30, null, null, 70, null, null]);
+});
+
+test("deleteItem keeps balanced BST structur when deleting parrent of 2 children that is not root", () => {
+  let arr = [1, 3, 5, 7, 9, 11, 13, 15];
+  const tree = new Tree(arr);
+  tree.deleteItem(11);
+  expect(tree.printArray()).toEqual([
+    7,
+    3,
+    1,
+    null,
+    null,
+    5,
+    null,
+    null,
+    13,
+    9,
+    null,
+    null,
+    15,
+    null,
+    null,
+  ]);
+
+  let arr1 = [1, 3, 5, 7, 9, 11, 13, 15];
+  const tree1 = new Tree(arr1);
+  tree1.deleteItem(3);
+
+  expect(tree1.printArray()).toEqual([
+    7,
+    5,
+    1,
+    null,
+    null,
+    null,
+    11,
+    9,
+    null,
+    null,
+    13,
+    null,
+    15,
+    null,
+    null,
+  ]);
 });

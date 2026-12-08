@@ -3,13 +3,14 @@ import arrayFix from "./arrayFix.js";
 
 class Tree {
   constructor(arr) {
+    // constructor that calls buildTree
     if (arr.length === 0) this.root = null;
     else {
       let array = arrayFix(arr);
       this.root = this.#buildTree(array, 0, array.length - 1);
     }
   }
-
+  // private function to build tree
   #buildTree(arr, start, end) {
     if (start > end) return null;
     let mid = Math.floor((end + start) / 2);
@@ -21,7 +22,7 @@ class Tree {
 
     return root;
   }
-
+  //main methods
   rebalance() {
     let currentTreeArr = arrayFix(this.printArray());
     let newArr = currentTreeArr.filter((item) => item != null);
@@ -86,17 +87,53 @@ class Tree {
             let successor = this.findSuccessor(node.right);
             let successorParent = this.findParent(successor.data);
             node.data = successor.data;
-            if (!successor.right) successorParent.left = null;
-            else if (node.right === successor) node.right = successor.right;
-            else if (successor.right) successorParent.left = successor.right;
+            if (node.right === successor) node.right = successor.right;
+            else successorParent.left = successor.right;
           } else if (parent) {
             // operantions when the node is not the root
+            let successor = this.findSuccessor(node.right);
+            let successorParent = this.findParent(successor.data);
+            node.data = successor.data;
+            if (node.right === successor) node.right = successor.right;
+            else successorParent.left = successor.right;
           }
         }
       }
     }
   }
 
+  //   deleteItem(x, root = this.root) {
+  //     if (root === null) return root;
+
+  //     if (root.data > x) root.left = this.deleteItem(x, root.left);
+  //     else if (root.data < x) root.right = this.deleteItem(x, root.right);
+  //     else {
+  //       if (root.left === null) return root.right;
+  //       if (root.right === null) return root.left;
+
+  //       const successor = this.findSuccessor(x);
+  //       root.data = successor.data;
+  //       root.right = this.deleteItem(successor.data, root.right);
+  //     }
+  //     return root;
+  //   }
+
+  height() {
+    if (this.root === null) return -1;
+
+    const checkHeight = (node) => {
+      if (node === null) return -1;
+
+      let leftHeight = checkHeight(node.left) + 1;
+      let rightHeight = checkHeight(node.right) + 1;
+
+      return Math.max(leftHeight, rightHeight);
+    };
+
+    return checkHeight(this.root);
+  }
+
+  //helper methods
   deleteLeaf(value) {
     let parent = this.findParent(value);
     if (parent.left && parent.left.data === value) parent.left = null;
@@ -179,23 +216,6 @@ class Tree {
         return rightResult;
       }
     }
-  }
-
-  height() {
-    if (this.root === null) return -1;
-
-    const checkHeight = (node) => {
-      if (node === null) return -1;
-
-      let leftHeight = checkHeight(node.left) + 1;
-      let rightHeight = checkHeight(node.right) + 1;
-
-      return Math.max(leftHeight, rightHeight);
-    };
-
-    //return the final counter.
-
-    return checkHeight(this.root);
   }
 }
 
