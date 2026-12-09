@@ -171,12 +171,34 @@ class Tree {
     }
   }
 
+  depth(value, node = this.root) {
+    if (value === undefined) {
+      if (this.root === null) return -1;
+      else {
+        return this.height();
+      }
+    } else {
+      if (this.root === null) return -1;
+      if (!this.includes(value)) return;
+      return this.checkDepth(value, node);
+    }
+  }
+
   // ====================== Helper Methods =======================\\
   checkHeight(node) {
     if (node === null) return -1;
     let leftHeight = this.checkHeight(node.left) + 1;
     let rightHeight = this.checkHeight(node.right) + 1;
     return Math.max(leftHeight, rightHeight);
+  }
+
+  checkDepth(value, node) {
+    console.log(node);
+    if (node === null) return;
+    if (node.data === value) return 0;
+    let leftDepth = this.checkDepth(value, node.left) + 1;
+    let rightDepth = this.checkDepth(value, node.right) + 1;
+    return Math.max(leftDepth, rightDepth);
   }
 
   deleteLeaf(value) {

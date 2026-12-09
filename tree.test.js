@@ -18,7 +18,7 @@ test("buildTree returns a balanced array when array provided is unordered and ha
   expect(tree.root.right.data).toBe(11);
   expect(tree.height(7)).toBe(3);
 });
-//====================================\\
+//=====================================\\
 
 //=========== height method ============\\
 test("check if height() method returns the correct value", () => {
@@ -69,6 +69,17 @@ test("check if depth() method returns -1 if called on an empty tree", () => {
   const tree = new Tree(arr);
   expect(tree.height()).toBe(-1);
   expect(tree.height(5)).toBe(-1);
+});
+//=====================================\\
+
+//=========== depth method ============\\
+test("check if depth() method returns the correct value", () => {
+  let arr = [1, 3, 5, 7, 9, 11, 13];
+  const tree = new Tree(arr);
+  expect(tree.depth(7)).toBe(0);
+  expect(tree.depth(3)).toBe(1);
+  expect(tree.depth(13)).toBe(2);
+  expect(tree.depth(15)).toBe(3);
 });
 
 //====================================\\
