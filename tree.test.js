@@ -537,12 +537,85 @@ test("deleteItem returns null when tree has a single item and we delete it", () 
   expect(tree.root).toBe(null);
 });
 
-test("levelOrderForEach returns an array with all the values of the tree", () => {
-  const callback = () => {
-    return "hellowWord";
-  };
-  let arr = [1, 3, 5, 7, 9, 11, 13, 15];
-  const tree = new Tree(arr);
+test("levelOrderForEach correctly returns an error if you do not correctly provide a callback function", () => {
+  const tree = new Tree([10]);
+  expect(() => tree.levelOrderForEach("hello")).toThrow();
+  expect(() => tree.levelOrderForEach()).toThrow();
+});
 
-  expect(tree.levelOrderForEach(callback)).toEqual([7, 3, 11, 1, 5, 9, 13, 15]);
+test("levelOrderForEach correctly returns results that cycle trhough each of the items in the tree", () => {
+  const tree = new Tree([1, 3, 5, 7, 9, 11, 13, 15]);
+  let treeRoot = tree.root;
+  let arr = [];
+  const findLeftValues = (value) => {
+    if (value.data < treeRoot.data) arr.push(value.data);
+  };
+  tree.levelOrderForEach(findLeftValues);
+  expect(arr).toEqual([3, 1, 5]);
+});
+
+test("levelOrderForEach correctly returns results that cycle trhough each of the items in the tree", () => {
+  const tree = new Tree([1, 3, 5, 7, 9, 11, 13, 15]);
+  let treeRoot = tree.root;
+  let arr = [];
+  const findLeftValues = (value) => {
+    arr.push(value.data * 2);
+  };
+  tree.levelOrderForEach(findLeftValues);
+  expect(arr).toEqual([14, 6, 22, 2, 10, 18, 26, 30]);
+});
+
+test("levelOrderForEach visits nodes in breadth-first order", () => {
+  const tree = new Tree([1, 3, 5, 7, 9, 11, 13, 15]);
+  let arr = [];
+
+  tree.levelOrderForEach((node) => {
+    arr.push(node.data);
+  });
+
+  expect(arr).toEqual([7, 3, 11, 1, 5, 9, 13, 15]);
+});
+
+test("levelOrderForEach handles an empty tree", () => {
+  const tree = new Tree([]);
+  let arr = [];
+
+  tree.levelOrderForEach((node) => {
+    arr.push(node.data);
+  });
+
+  expect(arr).toEqual([]);
+});
+
+test("levelOrderForEach handles a tree with only one node", () => {
+  const tree = new Tree([10]);
+  let arr = [];
+
+  tree.levelOrderForEach((node) => {
+    arr.push(node.data);
+  });
+
+  expect(arr).toEqual([10]);
+});
+
+test("levelOrderForEach correctly handles zero as a node value", () => {
+  const tree = new Tree([0, 1, 2, 3, 4]);
+  let arr = [];
+
+  tree.levelOrderForEach((node) => {
+    arr.push(node.data);
+  });
+
+  expect(arr).toEqual([2, 0, 3, 1, 4]);
+});
+
+test("levelOrderForEach allows callback to modify node values", () => {
+  const tree = new Tree([1, 3, 5, 7, 9]);
+
+  tree.levelOrderForEach((node) => {
+    console.log(node);
+    node.data *= 2;
+  });
+
+  expect(tree.root.data).toBe(10);
 });
