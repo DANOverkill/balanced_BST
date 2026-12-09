@@ -57,6 +57,20 @@ test("check if depth() method returns the correct value", () => {
   const tree = new Tree(arr);
   expect(tree.height(35)).toBe(undefined);
 });
+
+test("check if depth() method returns the height of the full tree when called without passing a value", () => {
+  let arr = [1, 3, 5, 7, 9, 11, 13, 15];
+  const tree = new Tree(arr);
+  expect(tree.height()).toBe(3);
+});
+
+test("check if depth() method returns -1 if called on an empty tree", () => {
+  let arr = [];
+  const tree = new Tree(arr);
+  expect(tree.height()).toBe(-1);
+  expect(tree.height(5)).toBe(-1);
+});
+
 //====================================\\
 
 //========= includes method ===========\\
