@@ -633,9 +633,43 @@ test("levelOrderForEach allows callback to modify node values", () => {
   const tree = new Tree([1, 3, 5, 7, 9]);
 
   tree.levelOrderForEach((node) => {
-    console.log(node);
     node.data *= 2;
   });
 
   expect(tree.root.data).toBe(10);
+});
+//=======================================================\\
+
+//=========== pre/in/post/OrderForEach method ============\\
+test("preOrderForEach correctly visits each node in the expected order", () => {
+  const tree = new Tree([1, 3, 5, 7, 9, 11, 13, 15]);
+  let arr = [];
+
+  tree.preOrderForEach((node) => {
+    arr.push(node.data);
+  });
+
+  expect(arr).toEqual([7, 3, 1, 5, 11, 9, 13, 15]);
+});
+
+test("inOrderForEach correctly visits each node in the expected order", () => {
+  const tree = new Tree([1, 3, 5, 7, 9, 11, 13, 15]);
+  let arr = [];
+
+  tree.inOrderForEach((node) => {
+    arr.push(node.data * 2);
+  });
+
+  expect(arr).toEqual([2, 6, 10, 14, 18, 22, 26, 30]);
+});
+
+test("inOrderForEach correctly visits each node in the expected order", () => {
+  const tree = new Tree([1, 3, 5, 7, 9, 11, 13, 15]);
+  let arr = [];
+
+  tree.postOrderForEach((node) => {
+    arr.push(node.data);
+  });
+
+  expect(arr).toEqual([1, 5, 3, 9, 15, 13, 11, 7]);
 });

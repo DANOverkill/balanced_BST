@@ -120,14 +120,41 @@ class Tree {
     }
   }
 
-  inOrderForEach(callback) {
-    //add logic
+  inOrderForEach(callback, root = this.root) {
+    if (typeof callback !== "function") {
+      throw new Error("Callback is required");
+    } else {
+      if (root === null) return;
+      else {
+        this.inOrderForEach(callback, root.left);
+        callback(root);
+        this.inOrderForEach(callback, root.right);
+      }
+    }
   }
-  preOrderForEach(callback) {
-    //add logic
+  preOrderForEach(callback, root = this.root) {
+    if (typeof callback !== "function") {
+      throw new Error("Callback is required");
+    } else {
+      if (root === null) return;
+      else {
+        callback(root);
+        this.preOrderForEach(callback, root.left);
+        this.preOrderForEach(callback, root.right);
+      }
+    }
   }
-  postOrderForEach(callback) {
-    //add logic
+  postOrderForEach(callback, root = this.root) {
+    if (typeof callback !== "function") {
+      throw new Error("Callback is required");
+    } else {
+      if (root === null) return;
+      else {
+        this.postOrderForEach(callback, root.left);
+        this.postOrderForEach(callback, root.right);
+        callback(root);
+      }
+    }
   }
 
   height() {
