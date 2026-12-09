@@ -11,7 +11,7 @@ class Tree {
       this.root = this.#buildTree(array, 0, array.length - 1);
     }
   }
-  // private function to build tree
+  // private method to build tree
   #buildTree(arr, start, end) {
     if (start > end) return null;
     let mid = Math.floor((end + start) / 2);
@@ -118,6 +118,16 @@ class Tree {
     while (lineup.getRootValue() !== null) {
       append(lineup);
     }
+  }
+
+  inOrderForEach(callback) {
+    //add logic
+  }
+  preOrderForEach(callback) {
+    //add logic
+  }
+  postOrderForEach(callback) {
+    //add logic
   }
 
   height() {
