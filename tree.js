@@ -157,19 +157,34 @@ class Tree {
     }
   }
 
-  height() {
-    if (this.root === null) return -1;
+  // height() {
+  //   if (this.root === null) return -1;
 
-    const checkHeight = (node) => {
-      if (node === null) return -1;
+  //   const checkHeight = (node) => {
+  //     if (node === null) return -1;
 
-      let leftHeight = checkHeight(node.left) + 1;
-      let rightHeight = checkHeight(node.right) + 1;
+  //     let leftHeight = checkHeight(node.left) + 1;
+  //     let rightHeight = checkHeight(node.right) + 1;
 
-      return Math.max(leftHeight, rightHeight);
-    };
+  //     return Math.max(leftHeight, rightHeight);
+  //   };
 
-    return checkHeight(this.root);
+  //   return checkHeight(this.root);
+  // }
+
+  height(value) {
+    if (!this.includes(value)) return;
+    else {
+      let root = this.findNode(value);
+      const checkHeight = (root) => {
+        if (root === null) return -1;
+        let leftHeight = checkHeight(root.left) + 1;
+        let rightHeight = checkHeight(root.right) + 1;
+
+        return Math.max(leftHeight, rightHeight);
+      };
+      return checkHeight(root);
+    }
   }
 
   // ====================== Helper Methods =======================\\
