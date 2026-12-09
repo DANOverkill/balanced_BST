@@ -1,5 +1,5 @@
 import Tree from "./tree.js";
-
+//======== #buildTree method ==========\\
 test("check if buildTree returns a balanced array", () => {
   let arr = [1, 3, 5, 7, 9, 11, 13];
   const tree = new Tree(arr);
@@ -18,7 +18,9 @@ test("buildTree returns a balanced array when array provided is unordered and ha
   expect(tree.root.right.data).toBe(11);
   expect(tree.height()).toBe(3);
 });
+//====================================\\
 
+//=========== depth method ============\\
 test("check if depth() method returns the correct value", () => {
   let arr = [1, 3, 5, 7, 9, 11, 13];
   const tree = new Tree(arr);
@@ -30,7 +32,9 @@ test("check if depth() method returns the correct value", () => {
   const tree = new Tree(arr);
   expect(tree.height()).toBe(3);
 });
+//====================================\\
 
+//========= includes method ===========\\
 test("check if includes method returns true for existing values, otherwise returns false ", () => {
   let arr = [1, 3, 5, 7, 9, 11, 13, 15];
   const tree = new Tree(arr);
@@ -41,7 +45,9 @@ test("check if includes method returns true for existing values, otherwise retur
   expect(tree.includes(2)).toBe(false);
   expect(tree.includes(0)).toBe(false);
 });
+//====================================\\
 
+//========= printArray method =========\\
 test("printArray returns the values of the Tree obj in stored order", () => {
   let arr = [1, 3, 5, 7, 9, 11, 13, 15];
   const tree = new Tree(arr);
@@ -83,7 +89,9 @@ test("printArray returns the values of the Tree obj in stored order", () => {
     null,
   ]);
 });
+//====================================\\
 
+//=========== insert method ============\\
 test("insert correctly places a new value on the balanced BST", () => {
   let arr = [10, 16, 45, 7, 8];
   const tree = new Tree(arr);
@@ -143,21 +151,23 @@ test("insert continues to correctly place items to create a tree from an origina
   tree.insert(2);
   expect(tree.printArray()).toEqual([5, 1, null, 3, 2, null, null, null, null]);
 });
+//======================================\\
 
+//=========== isLeaf method ============\\
 test("check if isLeaf returns undefined if tree is empty", () => {
   let arr = [];
   const tree = new Tree(arr);
   expect(tree.isLeaf(3)).toBe(undefined);
 });
 
-test("check leaf returns undefined if value does not exist in the Tree", () => {
+test("check isLeaf returns undefined if value does not exist in the Tree", () => {
   let arr = [1, 3, 5, 7, 9, 11, 13, 15];
   const tree = new Tree(arr);
 
   expect(tree.isLeaf(2)).toBe(undefined);
 });
 
-test("check leaf returns true for leaf nodes and false for branch nodes", () => {
+test("check isLeaf returns true for leaf nodes and false for branch nodes", () => {
   let arr = [1, 3, 5, 7, 9, 11, 13, 15];
   const tree = new Tree(arr);
 
@@ -167,7 +177,9 @@ test("check leaf returns true for leaf nodes and false for branch nodes", () => 
   expect(tree.isLeaf(3)).toBe(false);
   expect(tree.isLeaf(1)).toBe(true);
 });
+//======================================\\
 
+//========== findNode method ===========\\
 test("check if findNode returns the node object of a specific item", () => {
   let arr = [1, 3, 5, 7, 9, 11, 13, 15];
   const tree = new Tree(arr);
@@ -202,7 +214,9 @@ test("check if findNode returns undefined if searching for a node that does not 
   const tree = new Tree(arr1);
   expect(tree.findNode(22)).toBe(undefined);
 });
+//=======================================\\
 
+//========= findParrent method ==========\\
 test("check if findParent returns undefined if searching for a node that does not exist in an tree is empty", () => {
   let arr = [];
   const emptyTree = new Tree(arr);
@@ -241,7 +255,9 @@ test("check if findParent returns the parent node of the node with a specific va
   expect(result4.left.data).toBe(9);
   expect(result4.right.data).toBe(13);
 });
+//=========================================\\
 
+//=========== rebalance method ============\\
 test("rebalance method correctly accounts for negative numbers and nulls in printArray's output", () => {
   let arr = [1, 3, 5, 7, 9, 11, 13, 15];
   const tree = new Tree(arr);
@@ -303,7 +319,9 @@ test("rebalance method correctly accounts for negative numbers and nulls in prin
     null,
   ]);
 });
+//==========================================\\
 
+//=========== deleteItem method ============\\
 test("deleteItem deletes the correct value if value is part of a leaf node and mantain the structrue of the balanced BST", () => {
   let arr = [1, 3, 5, 7, 9, 11, 13, 15];
   const tree = new Tree(arr);
@@ -536,7 +554,9 @@ test("deleteItem returns null when tree has a single item and we delete it", () 
 
   expect(tree.root).toBe(null);
 });
+//================================================\\
 
+//=========== levelOrderForEach method ============\\
 test("levelOrderForEach correctly returns an error if you do not correctly provide a callback function", () => {
   const tree = new Tree([10]);
   expect(() => tree.levelOrderForEach("hello")).toThrow();
