@@ -753,8 +753,38 @@ test("is balanced returns true if a tree is balanced", () => {
   expect(tree.isBalanced()).toBe(true);
 });
 
+test("is balanced returns true if a tree is balanced", () => {
+  const tree = new Tree([1, 3, 5, 7, 9, 11, 13, 15]);
+  tree.insert(4);
+  expect(tree.isBalanced()).toBe(true);
+});
+
+test("is balanced returns true if a tree is balanced", () => {
+  const tree = new Tree([1, 3, 5, 7, 9, 11, 13, 15]);
+  tree.insert(6);
+  expect(tree.isBalanced()).toBe(true);
+});
+
 test("is balanced returns false if a tree is not balanced", () => {
   const tree = new Tree([1, 3, 5, 7, 9, 11, 13, 15]);
+  tree.insert(17);
+
+  expect(tree.isBalanced()).toBe(false);
+});
+
+test("chat GPT sugestion test to expose logic issue ", () => {
+  const tree = new Tree([1, 3, 5, 7, 9, 11, 13]);
+  tree.insert(15);
+  tree.insert(17);
+
+  expect(tree.isBalanced()).toBe(false);
+});
+
+test("isBalanced detects an imbalance in the right subtree", () => {
+  const tree = new Tree([1, 3, 5, 7, 9, 11, 13]);
+
+  tree.insert(0);
+  tree.insert(15);
   tree.insert(17);
 
   expect(tree.isBalanced()).toBe(false);

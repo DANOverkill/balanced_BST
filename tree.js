@@ -185,17 +185,32 @@ class Tree {
   }
 
   isBalanced() {
-    //store tree's height on a variable
-    //traverse the tree
-    //for each node you go to, check whether it's leaf of not
-    //if not -> move on
-    //if leaf -> check it's depth against tree's height
-    //if <= to 1 -> move on
-    //if > 1 -> return with false
-    //if no false return true
+    let treeHeight = this.height();
+    let node = this.root;
+    if (node === null) return;
+    else {
+      return this.compareHeight(node, treeHeight);
+    }
   }
 
   // ====================== Helper Methods =======================\\
+  compareHeight(node, treeHeight, balanced = true) {
+    console.log(balanced);
+    if (!balanced) return balanced;
+    else {
+      if (node === null) return (balanced = true);
+      else if (this.isLeaf(node.data)) {
+        console.log(node.data);
+        if (treeHeight - this.depth(node.data) > 1) return (balanced = false);
+        if (treeHeight - this.depth(node.data) <= 1) return (balanced = true);
+      } else {
+        balanced = this.compareHeight(node.left, treeHeight, balanced);
+        balanced = this.compareHeight(node.right, treeHeight, balanced);
+        return balanced;
+      }
+    }
+  }
+
   checkHeight(node) {
     if (node === null) return -1;
     let leftHeight = this.checkHeight(node.left) + 1;
