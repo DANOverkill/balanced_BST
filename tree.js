@@ -193,10 +193,8 @@ class Tree {
   }
 
   checkDepth(value, node, depth = 0) {
-    console.log(node.data);
     if (node === null) return -1;
     else {
-      console.log(`current depth: ${depth}`);
       if (node.data === value) return depth;
       else {
         if (node.data > value) {

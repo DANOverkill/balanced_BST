@@ -82,6 +82,28 @@ test("check if depth() method returns the correct value", () => {
   expect(tree.depth(15)).toBe(3);
 });
 
+test("correctly returns -1 if tree is empty and we call it with a value or no value at all", () => {
+  let arr = [];
+  const tree = new Tree(arr);
+  expect(tree.depth()).toBe(-1);
+  expect(tree.depth(13)).toBe(-1);
+});
+
+test("check if depth() method returns undefined when we call it with a value that is not available in the tree", () => {
+  let arr = [1, 3, 5, 7, 9, 11, 13, 15];
+  const tree = new Tree(arr);
+  expect(tree.depth(77)).toBe(undefined);
+  expect(tree.depth(0)).toBe(undefined);
+});
+test("check if depth() method returns the tree's maximum depth when we call it without providing a value", () => {
+  let arr = [1, 3, 5, 7, 9, 11, 13, 15];
+  const tree = new Tree(arr);
+  expect(tree.depth()).toBe(3);
+  let arr1 = [1, 3, 5, 7, 9, 11, 13];
+  const tree1 = new Tree(arr1);
+  expect(tree1.depth()).toBe(2);
+});
+
 //====================================\\
 
 //========= includes method ===========\\
