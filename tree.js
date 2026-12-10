@@ -192,13 +192,25 @@ class Tree {
     return Math.max(leftHeight, rightHeight);
   }
 
-  checkDepth(value, node) {
-    console.log(node);
-    if (node === null) return;
-    if (node.data === value) return 0;
-    let leftDepth = this.checkDepth(value, node.left) + 1;
-    let rightDepth = this.checkDepth(value, node.right) + 1;
-    return Math.max(leftDepth, rightDepth);
+  checkDepth(value, node, depth = 0) {
+    console.log(node.data);
+    if (node === null) return -1;
+    else {
+      console.log(`current depth: ${depth}`);
+      if (node.data === value) return depth;
+      else {
+        if (node.data > value) {
+          depth++;
+          return this.checkDepth(value, node.left, depth);
+        } else {
+          if (node.data < value) {
+            depth++;
+            return this.checkDepth(value, node.right, depth);
+          }
+        }
+      }
+      return depth;
+    }
   }
 
   deleteLeaf(value) {

@@ -74,7 +74,7 @@ test("check if depth() method returns -1 if called on an empty tree", () => {
 
 //=========== depth method ============\\
 test("check if depth() method returns the correct value", () => {
-  let arr = [1, 3, 5, 7, 9, 11, 13];
+  let arr = [1, 3, 5, 7, 9, 11, 13, 15];
   const tree = new Tree(arr);
   expect(tree.depth(7)).toBe(0);
   expect(tree.depth(3)).toBe(1);
