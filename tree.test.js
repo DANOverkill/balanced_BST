@@ -789,3 +789,14 @@ test("isBalanced detects an imbalance in the right subtree", () => {
 
   expect(tree.isBalanced()).toBe(false);
 });
+
+test("isBalanced detects an imbalance in tree when (height - depth) returns <= 1 in all leaf branches", () => {
+  const tree = new Tree([4, 8, 12]);
+
+  tree.insert(2);
+  tree.insert(1);
+  tree.insert(14);
+  tree.insert(15);
+
+  expect(tree.isBalanced()).toBe(false);
+});
