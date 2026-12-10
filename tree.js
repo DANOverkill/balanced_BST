@@ -203,8 +203,6 @@ class Tree {
       if (Math.abs(leftHeight - rightHeight) > 1) {
         return (balanced = false);
       } else {
-        console.log(node.data);
-        console.log(balanced);
         balanced = this.compareHeight(node.left, balanced);
         balanced = this.compareHeight(node.right, balanced);
         return balanced;
