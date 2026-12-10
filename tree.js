@@ -194,34 +194,19 @@ class Tree {
   }
 
   // ====================== Helper Methods =======================\\
-  compareHeight(node, balance = true) {
-    console.log(node.data);
-    console.log(balance);
-    if (node === null) return (balance = true);
-    if (this.isLeaf(node.data)) return (balance = true);
-    if (node.left === null || node.right === null) {
-      console.log(`data inside height check: ${node.data}`);
-      if (this.checkHeight(node) > 1) return (balance = false);
-      else return (balance = true);
-    } else {
-      balance = this.compareHeight(node.left, balance);
-      balance = this.compareHeight(node.right, balance);
-      return balance;
-    }
-  }
-
-  compareHeight2(node, treeHeight, balanced = true) {
-    console.log(balanced);
+  compareHeight(node, balanced = true) {
     if (!balanced) return balanced;
+    if (node === null) return (balanced = true);
     else {
-      if (node === null) return (balanced = true);
-      else if (this.isLeaf(node.data)) {
-        console.log(node.data);
-        if (treeHeight - this.depth(node.data) > 1) return (balanced = false);
-        if (treeHeight - this.depth(node.data) <= 1) return (balanced = true);
+      let leftHeight = this.checkHeight(node.left);
+      let rightHeight = this.checkHeight(node.right);
+      if (Math.abs(leftHeight - rightHeight) > 1) {
+        return (balanced = false);
       } else {
-        balanced = this.compareHeight2(node.left, treeHeight, balanced);
-        balanced = this.compareHeight2(node.right, treeHeight, balanced);
+        console.log(node.data);
+        console.log(balanced);
+        balanced = this.compareHeight(node.left, balanced);
+        balanced = this.compareHeight(node.right, balanced);
         return balanced;
       }
     }
