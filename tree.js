@@ -207,7 +207,6 @@ class Tree {
           }
         }
       }
-      return depth;
     }
   }
 
