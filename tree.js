@@ -185,16 +185,32 @@ class Tree {
   }
 
   isBalanced() {
-    let treeHeight = this.height();
+    // let treeHeight = this.height();
     let node = this.root;
     if (node === null) return;
     else {
-      return this.compareHeight(node, treeHeight);
+      return this.compareHeight(node);
     }
   }
 
   // ====================== Helper Methods =======================\\
-  compareHeight(node, treeHeight, balanced = true) {
+  compareHeight(node, balance = true) {
+    console.log(node.data);
+    console.log(balance);
+    if (node === null) return (balance = true);
+    if (this.isLeaf(node.data)) return (balance = true);
+    if (node.left === null || node.right === null) {
+      console.log(`data inside height check: ${node.data}`);
+      if (this.checkHeight(node) > 1) return (balance = false);
+      else return (balance = true);
+    } else {
+      balance = this.compareHeight(node.left, balance);
+      balance = this.compareHeight(node.right, balance);
+      return balance;
+    }
+  }
+
+  compareHeight2(node, treeHeight, balanced = true) {
     console.log(balanced);
     if (!balanced) return balanced;
     else {
@@ -204,8 +220,8 @@ class Tree {
         if (treeHeight - this.depth(node.data) > 1) return (balanced = false);
         if (treeHeight - this.depth(node.data) <= 1) return (balanced = true);
       } else {
-        balanced = this.compareHeight(node.left, treeHeight, balanced);
-        balanced = this.compareHeight(node.right, treeHeight, balanced);
+        balanced = this.compareHeight2(node.left, treeHeight, balanced);
+        balanced = this.compareHeight2(node.right, treeHeight, balanced);
         return balanced;
       }
     }

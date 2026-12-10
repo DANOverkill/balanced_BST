@@ -70,6 +70,19 @@ test("check if depth() method returns -1 if called on an empty tree", () => {
   expect(tree.height()).toBe(-1);
   expect(tree.height(5)).toBe(-1);
 });
+
+test("check if depth() method returns 1 if called on an tree with a root with only one child", () => {
+  let arr = [1, 3];
+  const tree = new Tree(arr);
+  expect(tree.height(1)).toBe(1);
+  expect(tree.height()).toBe(1);
+
+  const tree1 = new Tree([3]);
+  tree1.insert(1);
+  expect(tree1.height(3)).toBe(1);
+  expect(tree1.height(1)).toBe(0);
+  expect(tree1.height()).toBe(1);
+});
 //=====================================\\
 
 //=========== depth method ============\\
@@ -797,6 +810,16 @@ test("isBalanced detects an imbalance in tree when (height - depth) returns <= 1
   tree.insert(1);
   tree.insert(14);
   tree.insert(15);
+
+  expect(tree.isBalanced()).toBe(false);
+});
+
+test("isBalanced detects an imbalance when both root children exist", () => {
+  const tree = new Tree([8]);
+
+  [4, 12, 2, 6, 1, 3, 5, 7].forEach((value) => {
+    tree.insert(value);
+  });
 
   expect(tree.isBalanced()).toBe(false);
 });
