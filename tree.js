@@ -184,6 +184,17 @@ class Tree {
     }
   }
 
+  isBalanced() {
+    //store tree's height on a variable
+    //traverse the tree
+    //for each node you go to, check whether it's leaf of not
+    //if not -> move on
+    //if leaf -> check it's depth against tree's height
+    //if <= to 1 -> move on
+    //if > 1 -> return with false
+    //if no false return true
+  }
+
   // ====================== Helper Methods =======================\\
   checkHeight(node) {
     if (node === null) return -1;
