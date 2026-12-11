@@ -45,18 +45,53 @@ class Tree {
       return false;
     }
   }
-
+  // Dwidja's sugestions on how toma make code more redable.
+  // I left my old implementation commented out so I can compare
   insert(value, node = this.root) {
     if (this.includes(value)) return;
-    else if (node === null) return (this.root = new Node(value));
-    else {
-      if (node.left === null && node.data > value)
-        return (node.left = new Node(value));
-      if (node.right === null && node.data < value)
-        return (node.right = new Node(value));
-      else if (node.data > value) this.insert(value, node.left);
-      else if (node.data < value) this.insert(value, node.right);
+    if (node === null) {
+      this.root = new Node(value);
+      return;
     }
+
+    if (node.data === value)
+      throw new Error("Should never be equals. No Duplicates allowed");
+
+    if (node.data > value) {
+      if (node.left === null) {
+        node.left = new Node(value);
+      } else {
+        this.insert(value, node.left);
+      }
+    } else {
+      /// must be (node.data < value)
+      if (node.right === null) {
+        node.right = new Node(value);
+      } else {
+        this.insert(value, node.right);
+      }
+    }
+    // if (this.includes(value)) return;
+    // if (node === null) {
+    //   this.root = new Node(value);
+    //   return;
+    // }
+
+    // if (node.left === null && node.data > value) {
+    //   node.left = new Node(value);
+    //   return;
+    // }
+    // if (node.right === null && node.data < value) {
+    //   node.right = new Node(value);
+    //   return;
+    // }
+
+    // if (node.data > value) {
+    //   return this.insert(value, node.left);
+    // }
+    // if (node.data < value) {
+    //   return this.insert(value, node.right);
+    // }
   }
 
   printArray(node = this.root, result = []) {
